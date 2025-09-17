@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-ivhbkkol-(x%1!u77ycmo2f5$uacuqvjb75090t-$b*=o9=(_1
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['prestivoltd.com','www.prestivoltd.com','18.130.217.168','172.31.39.180','127.0.0.1:8000']
+ALLOWED_HOSTS = ['prestivoltd.com','www.prestivoltd.com','18.130.217.168','172.31.39.180','127.0.0.1:8000','*']
 
 # Application definition
 
