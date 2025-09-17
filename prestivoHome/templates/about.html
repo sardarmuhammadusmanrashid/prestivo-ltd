@@ -1,0 +1,147 @@
+
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="icon" type="image/png" href="{% static 'logo4.png' %}">
+  
+<style>
+    .nav-link {
+  color: #000 !important;
+  font-weight: 600;
+  margin: 0 8px;
+}
+.active-link {
+  color: #138496 !important;
+  border-bottom: 2px solid #138496;
+}
+.nav-link:hover {
+  color: #138496 !important;
+}
+
+.badge {
+  font-size: 0.6rem;
+}
+.dropdown-menu .dropdown-item {
+  padding: 10px 20px;
+  font-weight: 600;
+  color: #000;
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background-color: #f8f9fa;
+  color: #138496;
+}
+
+
+ .about-hero {
+      background-color: #D8D7D2;
+      padding: 60px 0;
+      text-align: center;
+      position: relative;
+    }
+
+    .about-hero h2 {
+      font-weight: bold;
+    }
+
+    .about-content {
+      padding: 80px 15px;
+    }
+
+    .about-content h3 {
+      font-weight: 700;
+    }
+
+    .about-text {
+      max-width: 900px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+      .footer {
+      background-color: #000;
+      color: #fff;
+      padding: 60px 0 20px 0;
+    }
+    .footer a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+    .footer h5 {
+      color: #138496;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .footer input[type="email"] {
+      border-radius: 25px;
+      padding: 10px 15px;
+      border: none;
+      outline: none;
+      width: 100%;
+    }
+    .footer .subscribe-btn {
+      border-radius: 25px;
+      background: white;
+      padding: 10px 20px;
+      font-weight: bold;
+      border: none;
+      margin-top: 10px;
+      color: black;
+    }
+    .footer-bottom {
+      border-top: 1px solid #333;
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+    }
+    .payment-icons img {
+      height: 30px;
+      margin-right: 8px;
+    }
+    .auth-badge img {
+      height: 80px;
+    }
+</style>
+
+</head>
+ <title>About - Prestivo Ltd</title>
+</head>
+<body>
+    <div>
+
+        {% include 'navbar.html' %}
+    </div>
+  
+     <div class="about-hero">
+    <div class="container">
+      <h2>About Us</h2>
+      <nav class="d-inline-block">
+        <a href="/" class="text-dark">Home</a> /
+        <a href="" class="text-dark">About Us</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- About Content Section -->
+  <div class="about-content text-center">
+    <div class="container">
+      <h3 class="mb-4">Now more about us</h3>
+      <p class="about-text">
+ PRESTIVO LTD is one of the fastest growing online stores in the UK. We fully understand that customers want great prices and outstanding service—and that’s exactly what we deliver. Our powerful purchasing team sources 100% genuine, brand new products by forging close partnerships with reliable global suppliers. That helps us to negotiate lower costs and pass all the savings directly to you. At Prestivo Ltd, we want you to shop with confidence and ease, our team responds quickly with expert product advice. We offer reliable, trackable delivery across the UK. We also handle all shipping duties—no hidden fees.  You can enjoy fast, trackable UK delivery and the reassurance of our no-hassle 14-day return policy.
+         </p>
+    </div>
+  </div>
+ {% include 'footer.html' %}
+</body>
+</html

@@ -1,0 +1,619 @@
+
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="icon" type="image/png" href="{% static 'logo4.png' %}">
+  
+<style>
+    .nav-link {
+  color: #000 !important;
+  font-weight: 600;
+  margin: 0 8px;
+}
+
+.nav-link:hover {
+  color: #138496 !important;
+}
+
+.badge {
+  font-size: 0.6rem;
+}
+.dropdown-menu .dropdown-item {
+  padding: 10px 20px;
+  font-weight: 600;
+  color: #000;
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background-color: #f8f9fa;
+  color: #138496;
+}
+.active-link {
+  color: #138496 !important;
+  border-bottom: 2px solid #138496;
+}
+
+.hero-section {
+  background-image: url("https://lh4.googleusercontent.com/9Ps4HK4A5WOSwfUQ7bowfsAVa_jknPjT4yLtBDmbcMb27-JBrTzm85koQCcamNgk5DnUsM3CjtSIktelufYnjpAwDc1wx2F3OiiDyJ0K7x1t9pnxcKMsCRlHRNIOd1lMnBgkdaNzoX_4vHUV8zI3PA"); /* replace with your image */
+  background-size: cover;
+  background-position: center;
+  height: 83vh;
+  padding: 60px 20px;
+}
+
+.top-categories-heading {
+  border-bottom: 2px solid #138496; /* matches navbar highlight */
+  display: inline-block;
+  font-size: 35px;
+  padding-bottom: 10px;
+}
+.hero-section h1 {
+  font-size: 2.8rem;
+  color: #000;
+}
+
+.hero-section p {
+  font-size: 1.2rem;
+  color: #333;
+  font-weight: 500 ;
+}
+
+.hero-section .btn-primary {
+  background-color: #138496;
+  border: none;
+  font-weight: 600;
+}
+
+.hero-section .btn-primary:hover {
+  background-color: #000000; /* changes to black on hover */
+  color: #ffffff;            /* optional: make text white for contrast */
+}
+
+.category-card {
+    height: 180px;
+    position: relative;
+}
+
+.category-card img {
+    object-fit: cover;
+    height: 100%;
+    width: 100%;
+}
+
+.category-card .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.category-card:hover .overlay {
+    opacity: 1;
+}
+
+ .testimonial-card {
+      background-color: #D8D7D2;
+      border-radius: 20px;
+      padding: 30px;
+      height: 100%;
+    }
+    .testimonial-card h5 {
+      font-weight: 700;
+    }
+    .testimonial-card p {
+      font-size: 1.1rem;
+    }
+    .testimonial-profile {
+      display: flex;
+      align-items: center;
+      margin-top: 30px;
+    }
+    .testimonial-profile img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      margin-right: 15px;
+    }
+      .footer {
+      background-color: #000;
+      color: #fff;
+      padding: 60px 0 20px 0;
+    }
+    .footer a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+    .footer h5 {
+      color: #138496;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .footer input[type="email"] {
+      border-radius: 25px;
+      padding: 10px 15px;
+      border: none;
+      outline: none;
+      width: 100%;
+    }
+    .footer .subscribe-btn {
+      border-radius: 25px;
+      background: white;
+      padding: 10px 20px;
+      font-weight: bold;
+      border: none;
+      margin-top: 10px;
+      color: black;
+    }
+    .footer-bottom {
+      border-top: 1px solid #333;
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+    }
+    .payment-icons img {
+      height: 30px;
+      margin-right: 8px;
+    }
+    .auth-badge img {
+      height: 80px;
+    }
+    .product-card {
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      height: 100%;
+      transition: transform 0.2s;
+    }
+
+    .product-card:hover {
+      transform: scale(1.02);
+    }
+
+    .product-title {
+      font-weight: bold;
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+
+    .product-price {
+      font-size: 1rem;
+      margin: 5px 0;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #999;
+      margin-right: 5px;
+    }
+
+    .discount-badge {
+      position: absolute;
+      background-color: #28a745;
+      color: white;
+      font-size: 0.8rem;
+      top: 10px;
+      left: 10px;
+      padding: 4px 8px;
+      border-radius: 5px;
+    }
+
+    .add-to-cart {
+      background-color: #138496;
+      color: white;
+      font-weight: 600;
+      border: none;
+      border-radius: 25px;
+      padding: 8px 20px;
+    }
+
+    .card-img-top {
+      max-height: 160px;
+      object-fit: contain;
+    }
+
+
+
+    /* Full‑screen overlay */
+#splash-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: white; /* or match your site’s background */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+/* Logo styling */
+#splash-logo {
+  max-width: 200px; /* adjust size as needed */
+  animation: scaleAppear 0.8s ease-out;
+}
+
+/* Optional pop animation */
+@keyframes scaleAppear {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+</style>
+
+</head>
+    <title>Home - Prestivo Ltd</title>
+</head>
+<body>
+   <div id="splash-screen">
+    <img src="{% static 'logo4.png' %}" alt="Cosmorion Enterprises" id="splash-logo">
+  </div>
+
+    <div>
+
+        {% include 'navbar.html' %}
+    </div>
+   <div class="hero-section d-flex align-items-center justify-content-center text-center text-white">
+  <div>
+    <h1 class="display-4 font-weight-bold">Discover the Best in Every Category</h1>
+    <p class="lead mb-4">Explore our latest arrivals in Stationary, Art & Craft, and more.</p>
+    <a href="/shop" class="btn btn-info text-white px-4 py-2 rounded-pill fw-bold shadow">Shop Now</a>
+  </div>
+</div>
+
+     
+
+
+
+
+
+
+
+
+<div class="container mt-5 mb-5 text-center">
+  <h2 class="fw-bold mb-4 border-bottom pb-2 d-inline-block">TOP CATEGORIES</h2>
+
+  <div class="row g-4 justify-content-center mt-3">
+    <!-- Home and kitchen -->
+    <div class="col-12 col-sm-6 col-md-4 mt-2">
+      <div class="category-card position-relative rounded overflow-hidden">
+        <img src="https://plus.unsplash.com/premium_photo-1678375722686-c7ea507c3003?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+             class="img-fluid w-100" alt="Home and kitchen">
+        <div class="overlay d-flex align-items-center justify-content-center">
+          <h5 class="text-white font-weight-bold text-center">Home and kitchen</h5>
+        </div>
+      </div>
+    </div>
+
+    <!-- Electronics -->
+    <div class="col-12 col-sm-6 col-md-4 mt-2">
+      <div class="category-card position-relative rounded overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1526406915894-7bcd65f60845?q=80&w=1024&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+             class="img-fluid w-100" alt="Electronics">
+        <div class="overlay d-flex align-items-center justify-content-center">
+          <h5 class="text-white font-weight-bold text-center">Electronics</h5>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile accessories and IT -->
+    <div class="col-12 col-sm-6 col-md-4 mt-2">
+      <div class="category-card position-relative rounded overflow-hidden">
+        <img src="https://plus.unsplash.com/premium_photo-1744231749698-f36ccdb0067e?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+             class="img-fluid w-100" alt="Mobile accessories and IT">
+        <div class="overlay d-flex align-items-center justify-content-center">
+          <h5 class="text-white font-weight-bold text-center">Mobile accessories and IT</h5>
+        </div>
+      </div>
+    </div>
+
+    <!-- Games and toys -->
+    <div class="col-12 col-sm-6 col-md-4 mt-2">
+      <div class="category-card position-relative rounded overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1626300881606-c2a174a2eefe?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+             class="img-fluid w-100" alt="Games and toys">
+        <div class="overlay d-flex align-items-center justify-content-center">
+          <h5 class="text-white font-weight-bold text-center">Games and toys</h5>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clothing -->
+    <div class="col-12 col-sm-6 col-md-4 mt-2">
+      <div class="category-card position-relative rounded overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+             class="img-fluid w-100" alt="Clothing">
+        <div class="overlay d-flex align-items-center justify-content-center">
+          <h5 class="text-white font-weight-bold text-center">Clothing</h5>
+        </div>
+      </div>
+    </div>
+
+    <!-- Garden and patio -->
+    <div class="col-12 col-sm-6 col-md-4 mt-2">
+      <div class="category-card position-relative rounded overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1705862851897-fa60b41617c2?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+             class="img-fluid w-100" alt="Garden and patio">
+        <div class="overlay d-flex align-items-center justify-content-center">
+          <h5 class="text-white font-weight-bold text-center">Garden and patio</h5>
+        </div>
+      </div>
+    </div>
+
+    <!-- Health and beauty -->
+    <div class="col-12 col-sm-6 col-md-4 mt-2">
+      <div class="category-card position-relative rounded overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1556760544-74068565f05c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+             class="img-fluid w-100" alt="Health and beauty">
+        <div class="overlay d-flex align-items-center justify-content-center">
+          <h5 class="text-white font-weight-bold text-center">Health and beauty</h5>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="container-fluid py-5" style="background-color: #D8D7D2;">
+    <div class="container">
+        <div class="row align-items-center text-center text-md-start">
+            <!-- Left Image -->
+            <div class="col-md-6 mb-4 mb-md-0 d-flex justify-content-center">
+                <img src="{% static 'deal.png' %}" alt="Best Deal" class="img-fluid" style="max-width: 70%; max-height: 200px;">
+            </div>
+
+            <!-- Right Text -->
+            <div class="col-md-6">
+                <h3 class="fw-bold mb-3">"Grab your deal and save big<br class="d-none d-md-block">today with Prestivo!"</h3>
+                <p class="mb-4 fw-semibold">A new revolution. A new perspective.</p>
+                <a href="#" class="btn btn-info text-white px-4 py-2 rounded-pill fw-bold shadow">
+                    GET A DEAL NOW
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="text-center my-5">
+  <h4 class="top-categories-heading font-weight-bold">Most Selling Items</h4>
+</div>
+<div class="container my-4">
+  <div class="row g-3">
+
+    <!-- Product Card -->
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <img src="{% static 'pc.png' %}" class="card-img-top" alt="Product 1">
+        <div class="product-title">Bamboo Drawer Storage Solution</div>
+        <div class="product-price">£23.66</div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <img src="{% static 'paint.png' %}" class="card-img-top" alt="Product 2">
+        <div class="product-title">EPUMP Wooden Painting Crafts</div>
+        <div class="product-price">£24.99</div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <img src="{% static 'white.png' %}" class="card-img-top" alt="Product 3">
+        <div class="product-title">Christmas White Luxury Fur Tree Skirt</div>
+        <div class="product-price">£9.99</div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <span class="discount-badge">-25%</span>
+        <img src="{% static 'clock.png' %}" class="card-img-top" alt="Product 4">
+        <div class="product-title">DreamSky Wooden Digital Alarm Clocks</div>
+        <div class="product-price">
+          <span class="old-price">£19.99</span><span>£14.99</span>
+        </div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+  </div>
+    <div class="row g-3 mt-4">
+
+    <!-- Product Card -->
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <img src="{% static 'roll.png' %}" class="card-img-top" alt="Product 1">
+        <div class="product-title">Adkwse 2-in-1 Rollers with Storage Bags</div>
+        <div class="product-price">£33.66</div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <img src="{% static 'paintset.png' %}" class="card-img-top" alt="Product 2">
+        <div class="product-title">Acrylic Paint Set Perfect for Canvas</div>
+        <div class="product-price">£35.99</div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <img src="{% static 'kit.png' %}" class="card-img-top" alt="Product 3">
+        <div class="product-title">Klever Kits 3D String Art Kit
+</div>
+        <div class="product-price">£19.99</div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <span class="discount-badge">-25%</span>
+        <img src="{% static 'wood.png' %}" class="card-img-top" alt="Product 4">
+        <div class="product-title">Teak Wooden Cookware Utensil Set</div>
+        <div class="product-price">
+          <span class="old-price">£40.99</span><span>£14.99</span>
+        </div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+<div class="container-fluid py-5 mt-5" style="background-color: #D8D7D2;">
+    <div class="container">
+        <div class="row text-center text-md-start justify-content-center">
+            <!-- Item 1 -->
+            <div class="col-md-4 d-flex align-items-center mb-4 mb-md-0">
+                <div class="me-3">
+                    <div class="rounded-4 d-inline-block" style="position: relative;bottom: 25px;">
+                        <img src="{% static 'free-shipping.png' %}" alt="Free Shipping" style="width: 30px; height: 30px;">
+                    </div>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-1">Free Shipping</h6>
+                    <small class="text-muted">Free shipping all<br> over in UK.</small>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="col-md-4 d-flex align-items-center mb-4 mb-md-0">
+                <div class="me-3">
+                    <div class="rounded-4 d-inline-block" style="position: relative;bottom: 14px;">
+                        <img src="{% static 'support.png' %}" alt="Support" style="width: 30px; height: 30px;">
+                    </div>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-1">Dedicated Support</h6>
+                    <small class="text-muted">Quick response 24/7</small>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="col-md-4 d-flex align-items-center">
+                <div class="me-3">
+                    <div class="rounded-4 d-inline-block" style="position: relative;bottom: 14px;">
+                        <img src="{% static 'money-back.png' %}" alt="Money Back" style="width: 33px; height: 44px;">
+                    </div>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-1">Money-Back Guarantee</h6>
+                    <small class="text-muted">Worry-free shopping</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="text-center my-5">
+  <h4 class="top-categories-heading font-weight-bold">Our Happy Customers</h4>
+</div>
+<div class="container py-5">
+  <div class="row g-4">
+    <!-- Card 1 -->
+    <div class="col-md-4 mt-2">
+      <div class="testimonial-card">
+        <h5>Gorilla Grip Can Opener!</h5>
+        <p>“Love how heavy-duty this can opener feels. It cuts through cans like butter, and it’s easy to clean too. Definitely recommend for anyone looking for a reliable kitchen tool!”</p>
+        <div class="testimonial-profile">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Edison">
+          <div>
+            <strong>Edison</strong> / California
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="col-md-4 mt-2">
+      <div class="testimonial-card">
+        <h5>Air Dry Modeling Clay Kit!</h5>
+        <p>“This air-dry clay is fantastic for both kids and adults! The texture is smooth and easy to work with, and it hardens beautifully without needing an oven. Perfect for DIY crafts. Highly Recommended!”</p>
+        <div class="testimonial-profile">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Aretha">
+          <div>
+            <strong>Aretha</strong> / Florida
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="col-md-4 mt-2">
+      <div class="testimonial-card">
+        <h5>Smart Color Changing Bulbs!</h5>
+        <p>“Highly recommend these smart bulbs! They’re energy-efficient, super bright, and I love being able to change the colors for different vibes. The app is really user-friendly too!”</p>
+        <div class="testimonial-profile">
+          <img src="https://randomuser.me/api/portraits/men/51.jpg" alt="David">
+          <div>
+            <strong>David</strong> / New York
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+ {% include 'footer.html' %}
+
+
+
+ <script>
+  window.addEventListener('load', () => {
+    const splash = document.getElementById('splash-screen');
+    splash.style.opacity = '0';
+    setTimeout(() => splash.remove(), 600); // matches the transition duration
+  });
+</script>
+
+</body>
+</html

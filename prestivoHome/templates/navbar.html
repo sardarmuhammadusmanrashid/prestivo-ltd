@@ -1,0 +1,66 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom px-4 py-2">
+  <!-- Logo -->
+  <a class="navbar-brand d-flex align-items-center" href="/">
+    <img src="{% static 'logo4.png' %}" alt="Logo" width="200" height="70">
+  </a>
+
+  <!-- Toggler for mobile view -->
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <!-- Navbar links -->
+  <div class="collapse navbar-collapse justify-content-between" id="navbarMain">
+    <!-- Center links -->
+    <ul class="navbar-nav mx-auto text-center">
+    <li class="nav-item">
+  <a class="nav-link fw-bold {% if request.path == '/' %}active-link{% endif %}" href="/">Home</a>
+</li>
+     <li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle fw-bold " href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    Categories
+  </a>
+ <div class="dropdown-menu shadow rounded" aria-labelledby="navbarDropdown">
+  <a class="dropdown-item font-weight-bold" href="#">Home and kitchen</a>
+  <a class="dropdown-item font-weight-bold" href="#">Electronics</a>
+  <a class="dropdown-item font-weight-bold" href="#">Mobile accessories and IT</a>
+  <a class="dropdown-item font-weight-bold" href="#">Games and toys</a>
+  <a class="dropdown-item font-weight-bold" href="#">Clothing</a>
+  <a class="dropdown-item font-weight-bold" href="#">Garden and patio</a>
+  <a class="dropdown-item font-weight-bold" href="#">Health and beauty</a>
+</div>
+
+</li>
+<li class="nav-item">
+  <a class="nav-link fw-bold {% if request.path == '/shop' %}active-link{% endif %}" href="/shop">Shop</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link fw-bold {% if request.path == '/about-us' %}active-link{% endif %}" href="/about-us">About Us</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link fw-bold {% if request.path == '/contact-us' %}active-link{% endif %}" href="/contact-us">Contact</a>
+</li>
+    </ul>
+
+    <!-- Right icons -->
+    <ul class="navbar-nav d-flex flex-row gap-0">
+      <li class="nav-item position-relative">
+        <a class="nav-link" href="#"><i class="fas fa-search"></i></a>
+      </li>
+      <li class="nav-item position-relative">
+        <a class="nav-link" href="#"><i class="far fa-heart"></i>
+          <span class="badge badge-info position-absolute  translate-middle p-1 rounded-circle">0</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#"><i class="far fa-user"></i></a>
+      </li>
+      <li class="nav-item position-relative">
+        <a class="nav-link" href="#"><i class="fas fa-shopping-cart"></i>
+          <span class="badge badge-primary position-absolute  translate-middle p-1 rounded-circle">4</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>

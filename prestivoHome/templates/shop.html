@@ -1,0 +1,540 @@
+
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="icon" type="image/png" href="{% static 'logo4.png' %}">
+
+<style>
+    .nav-link {
+  color: #000 !important;
+  font-weight: 600;
+  margin: 0 8px;
+}
+.active-link {
+  color: #138496 !important;
+  border-bottom: 2px solid #138496;
+}
+.nav-link:hover {
+  color: #138496 !important;
+}
+
+.badge {
+  font-size: 0.6rem;
+}
+.dropdown-menu .dropdown-item {
+  padding: 10px 20px;
+  font-weight: 600;
+  color: #000;
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background-color: #f8f9fa;
+  color: #138496;
+}
+
+
+ .about-hero {
+      background-color: #D8D7D2;
+      padding: 60px 0;
+      text-align: center;
+      position: relative;
+    }
+
+    .about-hero h2 {
+      font-weight: bold;
+    }
+
+    .about-content {
+      padding: 80px 15px;
+    }
+
+    .about-content h3 {
+      font-weight: 700;
+    }
+
+    .about-text {
+      max-width: 900px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+      .footer {
+      background-color: #000;
+      color: #fff;
+      padding: 60px 0 20px 0;
+    }
+    .footer a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+    .footer h5 {
+      color: #138496;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .footer input[type="email"] {
+      border-radius: 25px;
+      padding: 10px 15px;
+      border: none;
+      outline: none;
+      width: 100%;
+    }
+    .footer .subscribe-btn {
+      border-radius: 25px;
+      background: white;
+      padding: 10px 20px;
+      font-weight: bold;
+      border: none;
+      margin-top: 10px;
+      color: black;
+    }
+    .footer-bottom {
+      border-top: 1px solid #333;
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+    }
+    .payment-icons img {
+      height: 30px;
+      margin-right: 8px;
+    }
+    .auth-badge img {
+      height: 80px;
+    }
+    .product-card {
+      /* border: 1px solid #e0e0e0; */
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      height: 100%;
+      transition: transform 0.2s;
+    }
+
+    .product-card:hover {
+      transform: scale(1.02);
+    }
+
+    .product-title {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #8f8f8f;
+    }
+.product-card:hover .product-title {
+  color: #138496;
+}
+    .product-price {
+      font-size: 13px;
+      margin: 5px 0;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #999;
+      margin-right: 5px;
+    }
+
+    .discount-badge {
+      position: absolute;
+      background-color: #28a745;
+      color: white;
+      font-size: 0.8rem;
+      top: 10px;
+      left: 10px;
+      padding: 4px 8px;
+      border-radius: 5px;
+    }
+
+    /* .add-to-cart {
+      background-color: #138496;
+      color: white;
+      font-weight: 600;
+      border: none;
+      border-radius: 25px;
+      padding: 8px 20px;
+    } */
+
+
+    .add-to-cart {
+  background-color: #138496;        /* Bright cyan like image */
+  color: white;
+  font-weight: 500;
+  font-size: 12px;
+  border: none;
+  border-radius: 999px;             /* Fully rounded pill shape */
+  padding: 8px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 3px 8px rgba(0, 207, 255, 0.3);  /* soft glow */
+}
+
+.add-to-cart i {
+  font-size: 16px;
+}
+
+.add-to-cart:hover {
+  background-color: #138496;
+  transform: scale(1.03);
+}
+
+
+    .card-img-top {
+      max-height: 160px;
+      object-fit: contain;
+    }
+    /* Search Box Styling */
+.search-box {
+  position: relative;
+  background-color: #f1f1f1;
+  border-radius: 2rem;
+  display: flex;
+  align-items: center;
+  padding-right: 1rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  margin-left: 30px;
+}
+
+.search-input {
+  border: none;
+  background: transparent;
+
+  flex: 1;
+  border-radius: 2rem;
+  font-weight: 400;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.search-icon {
+  color: #333;
+  font-size: 1.1rem;
+}
+
+/* Sidebar Title */
+.sidebar-title {
+  /* font-weight: 500; */
+  font-size: 12px;
+  margin-left: 30px;
+  margin-bottom: 1rem;
+}
+
+/* Category List Styling */
+.category-list li {
+margin-left: 30px;
+  font-size: 12px;
+  font-weight: 400;
+  margin-bottom: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  color: #222;
+  transition: color 0.2s ease;
+}
+
+.category-list li:hover {
+  color: #138496;
+  cursor: pointer;
+}
+
+.category-list span {
+  color: #555;
+  font-weight: 300;
+}
+
+/* Filter Title */
+.filter-title {
+  font-weight: 500;
+  margin-left: 30px;
+  font-size: 14px;
+}
+
+.form-range {
+  accent-color: #138496;
+  margin-left: 30px;
+}
+
+
+.price-range {
+  font-size: 12px;
+  color: #555;
+  margin-left: 30px;
+}
+
+/* Button Override */
+.btn-info.btn-sm {
+  background-color: #138496;
+  border: none;
+  color: white;
+  font-weight: 500;
+  padding: 0.3rem 0.75rem;
+  margin-left: 30px;
+  border-radius: 0.25rem;
+}
+.top-result-count{
+  font-size: 12px;;
+}
+</style>
+
+</head>
+    <title>Shop - Prestivo Ltd</title>
+</head>
+<body>
+    <div>
+
+        {% include 'navbar.html' %}
+    </div>
+  
+     <div class="about-hero">
+    <div class="container">
+      <h2>SHOP</h2>
+      <nav class="d-inline-block">
+        <a href="/" class="text-dark">Home</a> /
+        <a href="" class="text-dark">Shop</a>
+      </nav>
+    </div>
+  </div>
+
+
+
+<div class="container-fluid py-4">
+  <div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-3 sidebar">
+  <!-- Search -->
+  <div class="search-box mb-4">
+    <input type="text" class="form-control search-input" placeholder="Search products...">
+    <span class="search-icon"><i class="bi bi-search"></i></span>
+  </div>
+
+  <!-- Categories -->
+  <h5 class="sidebar-title">Categories</h5>
+  <ul class="list-unstyled category-list">
+    <li>Art & Craft <span>(13)</span></li>
+    <li>ELECTRONICS <span>(1)</span></li>
+    <li>Home & Kitchen <span>(10)</span></li>
+    <li>Home Decor <span>(10)</span></li>
+    <li>Lawn & Patio <span>(10)</span></li>
+    <li>Sporting Goods <span>(12)</span></li>
+    <li>Stationary Items <span>(10)</span></li>
+    <li>Today's Deal Products <span>(11)</span></li>
+  </ul>
+
+  <!-- Price Filter -->
+  <h6 class="filter-title mt-4">Filter By</h6>
+  <div class="d-flex justify-content-between align-items-center mt-2"> <input type="range" class="form-range" min="0" max="100"></div>
+ 
+  <div class="d-flex justify-content-between align-items-center mt-2">
+    <button class="btn btn-info btn-sm">Filter</button>
+    <span class="price-range">Price: £0 — £170</span>
+  </div>
+</div>
+
+
+    <!-- Product Grid -->
+    <div class="col-md-9">
+      <!-- Top Bar -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="top-result-count">Showing 1–20 of 66 results</div>
+        <select class="form-select w-auto" style="font-size: 12px;">
+          <option selected>Default sorting</option>
+        </select>
+      </div>
+
+      <!-- Product Cards -->
+     <div class="row g-3">
+
+    <!-- Product Card -->
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <img src="{% static 'cards.png' %}" class="card-img-top" alt="Product 1">
+        <div class="product-title">100 Thank You Bulk Cards & Notes</div>
+        <div class="product-price">£13.66</div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <img src="{% static 'adapter.png' %}" class="card-img-top" alt="Product 2">
+        <div class="product-title">2-FXS Port Analog Adapter (HT802)</div>
+        <div class="product-price">£23.99</div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <img src="{% static 'light.png' %}" class="card-img-top" alt="Product 3">
+        <div class="product-title">4-Spotlight Mini Solar-Powered LED</div>
+        <div class="product-price">£15.99</div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <span class="discount-badge">-25%</span>
+        <img src="{% static 'pillow.png' %}" class="card-img-top" alt="Product 4">
+        <div class="product-title">4TH Emotion Fall Pumpkin Pillow Cover</div>
+        <div class="product-price">
+          <span class="old-price">£24.99</span><span>£20.99</span>
+        </div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+  </div>
+    <div class="row g-3 mt-4">
+
+    <!-- Product Card -->
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <img src="{% static 'led.png' %}" class="card-img-top" alt="Product 1">
+        <div class="product-title">ANKACE Grow LED, 5 Dimmable Levels</div>
+        <div class="product-price">£7.66</div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <img src="{% static 'brances.png' %}" class="card-img-top" alt="Product 2">
+        <div class="product-title">Ankle Support Brace Neoprene Sleeve</div>
+        <div class="product-price">£24.99</div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <img src="{% static 'flower.png' %}" class="card-img-top" alt="Product 3">
+        <div class="product-title">Arcadia Garden Solar Antique Daisy
+</div>
+        <div class="product-price">£12.99</div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <span class="discount-badge">-25%</span>
+        <img src="{% static 'wind.png' %}" class="card-img-top" alt="Product 4">
+        <div class="product-title">Arcadia Garden Solar Antique Daisy</div>
+        <div class="product-price">
+          <span class="old-price">£15.99</span><span>£6.99</span>
+        </div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+  </div>
+   <div class="row g-3">
+
+    <!-- Product Card -->
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <img src="{% static 'pc.png' %}" class="card-img-top" alt="Product 1">
+        <div class="product-title">Bamboo Drawer Storage Solution</div>
+        <div class="product-price">£23.66</div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <img src="{% static 'paint.png' %}" class="card-img-top" alt="Product 2">
+        <div class="product-title">EPUMP Wooden Painting Crafts</div>
+        <div class="product-price">£24.99</div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <img src="{% static 'white.png' %}" class="card-img-top" alt="Product 3">
+        <div class="product-title">Christmas White Luxury Fur Tree Skirt</div>
+        <div class="product-price">£9.99</div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <span class="discount-badge">-25%</span>
+        <img src="{% static 'clock.png' %}" class="card-img-top" alt="Product 4">
+        <div class="product-title">DreamSky Wooden Digital Alarm Clocks</div>
+        <div class="product-price">
+          <span class="old-price">£19.99</span><span>£14.99</span>
+        </div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+  </div>
+    <div class="row g-3 mt-4">
+
+    <!-- Product Card -->
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <img src="{% static 'roll.png' %}" class="card-img-top" alt="Product 1">
+        <div class="product-title">Adkwse 2-in-1 Rollers with Storage Bags</div>
+        <div class="product-price">£33.66</div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <img src="{% static 'paintset.png' %}" class="card-img-top" alt="Product 2">
+        <div class="product-title">Acrylic Paint Set Perfect for Canvas</div>
+        <div class="product-price">£35.99</div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <img src="{% static 'kit.png' %}" class="card-img-top" alt="Product 3">
+        <div class="product-title">Klever Kits 3D String Art Kit
+</div>
+        <div class="product-price">£19.99</div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="product-card position-relative">
+        <span class="discount-badge">-25%</span>
+        <img src="{% static 'wood.png' %}" class="card-img-top" alt="Product 4">
+        <div class="product-title">Teak Wooden Cookware Utensil Set</div>
+        <div class="product-price">
+          <span class="old-price">£40.99</span><span>£14.99</span>
+        </div>
+        <button class="add-to-cart mt-2"><i class="bi bi-cart3"></i> Add to cart</button>
+      </div>
+    </div>
+
+  </div>
+    </div>
+    
+  </div>
+</div>
+
+
+
+ {% include 'footer.html' %}
+</body>
+</html
